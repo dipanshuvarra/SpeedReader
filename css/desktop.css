@@ -1,0 +1,28 @@
+/* ============================================
+   SPEED READER - Desktop Specific Styles
+   ============================================ */
+
+/* Desktop-specific input section */
+.input-section {
+    max-width: 800px;
+}
+
+/* Reader display sizing */
+#reader-display {
+    height: 280px;
+}
+
+/* Context overlay desktop */
+#context-overlay {
+    text-align: justify;
+}
+
+/* Keyboard controls visible */
+.controls-info {
+    display: block;
+}
+
+/* Button label adjustments */
+.context-btn::after {
+    content: ' (V)';
+}

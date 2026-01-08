@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚡</text></svg>">
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>Speed Reader Mobile - Speed Reading App</title>
+    
+    <meta name="description" content="Mobile-optimized RSVP speed reading tool. Read long texts in minutes using touch gestures and immersive landscape mode. Free and no installation required.">
+    <meta name="keywords" content="speed reader mobile, speed reading android, speed reading iphone, speed reading app, read fast mobile">
+    <meta name="author" content="Dipanshu Varra">
+    
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0a0a0a">
+
+    <meta property="og:title" content="Speed Reader Mobile">
+    <meta property="og:description" content="Turn your phone into a speed reading machine. Gesture controls and landscape mode.">
+    <meta property="og:type" content="website">
+
+    <link rel="stylesheet" href="css/style.css?v=1767851546">
+    <link rel="stylesheet" href="css/mobile.css?v=1767851546">
+</head>
+<body>
+
+    <div id="rotate-overlay">
+        <div class="icon">↻</div>
+        <h2>Rotate Device</h2>
+        <p>Rotate your device for better reading.</p>
+    </div>
+
+    <a href="index.html?mode=desktop" class="version-link">Go to Desktop Version</a>
+    <h1>Speed Reader Mobile</h1>
+
+    <p class="seo-text" style="font-size: 0.9rem; color: #666; max-width: 600px; margin: 0 auto 1rem; text-align: justify;">
+        This tool uses the <strong>RSVP (Rapid Serial Visual Presentation)</strong> technique 
+        to help you read long texts in less time by eliminating eye movement and improving concentration.
+    </p>
+
+    <div class="main-container">
+        
+        <div class="mode-tabs">
+            <button class="tab-btn active" data-target="text">Text</button>
+            <button class="tab-btn" data-target="epub">eBook</button>
+            <button class="tab-btn" data-target="pdf">PDF</button>
+        </div>
+
+        <div id="tab-content-text" class="tab-content active">
+            <textarea id="inputText" placeholder="Paste your text here."></textarea>
+        </div>
+
+        <div id="tab-content-epub" class="tab-content">
+    
+            <div id="resume-card" style="display:none;">
+                <p class="resume-label">Last read:</p>
+                <h3 id="resume-title">Book Title</h3>
+                <p id="resume-info">Chapter X</p>
+                
+                <button id="btnResume">Continue Reading ▶</button>
+                
+                <div class="resume-actions">
+                    <button id="btnOpenLibrary">📚 Library</button>
+                    <button id="btnUploadNew">➕ New Book</button>
+                </div>
+            </div>
+
+            <div id="upload-card" class="file-upload-container">
+                <p style="margin-bottom: 10px; font-weight: bold;">Upload an .epub file</p>
+                <input type="file" id="epubInput" accept=".epub">
+            </div>
+            
+            <div id="book-metadata" style="display:none; margin-top: 10px; font-weight: bold; color: var(--secondary-color);"></div>
+
+            <div id="epub-controls" class="controls-container" style="display:none; margin-top: 10px; flex-direction: column; gap: 10px;">
+                <div class="control-group" style="width: 100%; display: flex; gap: 5px;">
+                    <button id="btnLibraryFromControls" class="small-btn" style="flex: 0 0 auto; width: 50px; font-size: 1.2rem; padding: 0;" title="My Library">
+                        📚
+                    </button>
+                    <select id="chapterSelect" style="flex: 1; padding: 5px; min-width: 0;"></select>
+                </div>
+                <div class="control-group" style="width: 100%; justify-content: space-between;">
+                    <button id="btnPrevChapter" class="small-btn">◀ Prev</button>
+                    <button id="btnSyncPhrase" class="small-btn accent-btn">🔍 Find</button>
+                    <button id="btnNextChapter" class="small-btn">Next ▶</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="tab-content-pdf" class="tab-content">
+            <div id="pdf-upload-card" class="file-upload-container">
+                <p style="margin-bottom: 10px; font-weight: bold;">Upload a .pdf file</p>
+                <input type="file" id="pdfInput" accept=".pdf">
+                <p style="margin-top: 10px; font-size: 0.75rem; color: #888;">⚠️ Text-based PDFs only. Scanned/image PDFs won't work.</p>
+            </div>
+            
+            <div id="pdf-metadata" style="display:none; margin-top: 10px; font-weight: bold; color: var(--secondary-color);"></div>
+
+            <div id="pdf-controls" class="controls-container" style="display:none; margin-top: 10px; flex-direction: column; gap: 10px;">
+                <div class="control-group" style="width: 100%; display: flex; gap: 5px;">
+                    <select id="pageSelect" style="flex: 1; padding: 5px; min-width: 0;"></select>
+                </div>
+                <div class="control-group" style="width: 100%; justify-content: space-between;">
+                    <button id="btnPrevPage" class="small-btn">◀ Prev</button>
+                    <span id="pageIndicator" class="page-indicator">Page 1 of 1</span>
+                    <button id="btnNextPage" class="small-btn">Next ▶</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reader-display">
+        <div class="word-container" id="wordOutput"></div>
+        <div id="progress-bar-container">
+            <div id="progress-bar"></div>
+        </div>
+        <div id="progress-indicator"></div>
+        <div class="tap-feedback left" id="feedbackLeft">⏪</div>
+        <div class="tap-feedback right" id="feedbackRight">⏩</div>
+
+        <div id="toast"></div>
+        
+        <div id="mobile-fs-toolbar">
+            <div class="fs-capsule">
+                <button class="fs-wpm-btn" onclick="changeSpeedGlobal(-25)">-</button>
+                <span id="fsWpmDisplay" class="fs-wpm-val">300</span>
+                <button class="fs-wpm-btn" onclick="changeSpeedGlobal(25)">+</button>
+            </div>
+            <div class="fs-capsule" style="padding: 5px;">
+                <button id="btnFsContext" class="fs-icon-btn fs-ctx-btn" style="margin-right: 5px;">📄</button>
+                <button id="btnFsExit" class="fs-icon-btn fs-exit-btn">✖</button>
+            </div>
+        </div>
+        
+        <div id="context-overlay"></div>
+    </div>
+
+    <div class="controls-card">
+        <div class="wpm-stepper">
+            <button class="wpm-btn" onclick="changeSpeedGlobal(-25)">-</button>
+            <span id="wpmDisplay" class="wpm-value">300</span>
+            <button class="wpm-btn" onclick="changeSpeedGlobal(25)">+</button>
+        </div>
+        
+        <div class="control-group">
+            <button id="btnToggle">Start</button>
+            <button id="btnReset" class="stop">Reset</button>
+        </div>
+        
+        <div class="control-group">
+             <button id="btnFullscreen" class="fullscreen-btn">Fullscreen</button>
+             <button id="btnContext" class="context-btn">View Text</button>
+             <button id="btnSettings" class="settings-btn" title="Settings">⚙️</button>
+        </div>
+    </div>
+    
+    <div class="controls-info">
+        <p><b>Gestures:</b> Double tap sides to skip. Triple tap left for paragraph start.</p>
+    </div>
+
+    <footer class="repo-footer">
+        <p>Speed Reader by Dipanshu Varra</p>
+    </footer>
+
+    <div id="settings-overlay" class="settings-overlay">
+        <div class="settings-card">
+            <div class="settings-header">
+                <h2>Configuration</h2>
+                <button id="btnCloseSettings" class="close-settings-btn">×</button>
+            </div>
+
+            <div class="setting-item">
+                <label for="themeSelect">Theme</label>
+                <select id="themeSelect">
+                    <option value="dark">Dark</option>
+                    <option value="light">Light</option>
+                </select>
+            </div>
+            
+            <div class="setting-item">
+                <label for="fontSelect">Typeface</label>
+                <select id="fontSelect">
+                    <option value="mono">IBM Plex Mono</option>
+                    <option value="classic">Courier New</option>
+                    <option value="system">System Sans</option>
+                    <option value="serif">Merriweather</option>
+                    <option value="opendyslexic">OpenDyslexic</option></option>
+                </select>
+            </div>
+
+            <div class="setting-item">
+                <label for="weightSelect">Font Weight</label>
+                <select id="weightSelect">
+                    <option value="300">Light (300)</option>
+                    <option value="400" selected>Normal (400)</option>
+                    <option value="500">Medium (500)</option>
+                    <option value="700">Bold (700)</option>
+                </select>
+            </div>
+
+            <div style="margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px;">
+                <button id="btnFactoryReset" style="width: 100%; background-color: transparent; border: 1px solid #e76f51; color: #e76f51;">
+                    Restore Defaults
+                </button>
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <button id="btnSaveSettings" style="width: 100%;">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="library-overlay" class="settings-overlay">
+        <div class="settings-card" style="max-width: 500px;">
+            <div class="settings-header">
+                <h2>My Library</h2>
+                <button id="btnCloseLibrary" class="close-settings-btn">×</button>
+            </div>
+            
+            <div id="library-list" class="library-list-container">
+                </div>
+            
+            <div style="text-align: right; margin-top: 10px;">
+                <button id="btnUploadFromLib" style="width: 100%; background-color: #2a9d8f;">
+                    ➕ Add New Book
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/epubjs/dist/epub.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/idb-keyval@6/dist/umd.js"></script>
+    
+    <script src="js/rsvp-core.js?v=1767851546"></script>
+    <script src="js/epub-bridge.js?v=1767851546"></script>
+    <script src="js/pdf-bridge.js?v=1767851546"></script>
+    <script src="js/storage.js?v=1767851546"></script>
+    <script src="js/mobile.js?v=1767851546"></script>
+</body>
+</html>
